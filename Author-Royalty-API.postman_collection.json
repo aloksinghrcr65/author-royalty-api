@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "e7c3b2f4-9a6b-4a4c-9f88-royalty-api",
+    "name": "Author Royalty API",
+    "description": "Postman collection for Author Royalty Technical Assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://your-app-name.onrender.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Authors",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/authors",
+          "host": ["{{base_url}}"],
+          "path": ["authors"]
+        }
+      }
+    },
+    {
+      "name": "Get Author By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/authors/1",
+          "host": ["{{base_url}}"],
+          "path": ["authors", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Author Sales",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/authors/1/sales",
+          "host": ["{{base_url}}"],
+          "path": ["authors", "1", "sales"]
+        }
+      }
+    },
+    {
+      "name": "Create Withdrawal (Valid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author_id\": 1,\n  \"amount\": 2000\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/withdrawals",
+          "host": ["{{base_url}}"],
+          "path": ["withdrawals"]
+        }
+      }
+    },
+    {
+      "name": "Create Withdrawal (Below Minimum)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author_id\": 1,\n  \"amount\": 200\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/withdrawals",
+          "host": ["{{base_url}}"],
+          "path": ["withdrawals"]
+        }
+      }
+    },
+    {
+      "name": "Create Withdrawal (Insufficient Balance)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author_id\": 3,\n  \"amount\": 1000\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/withdrawals",
+          "host": ["{{base_url}}"],
+          "path": ["withdrawals"]
+        }
+      }
+    },
+    {
+      "name": "Create Withdrawal (Author Not Found)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"author_id\": 99,\n  \"amount\": 1000\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/withdrawals",
+          "host": ["{{base_url}}"],
+          "path": ["withdrawals"]
+        }
+      }
+    },
+    {
+      "name": "Get Author Withdrawals",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/authors/1/withdrawals",
+          "host": ["{{base_url}}"],
+          "path": ["authors", "1", "withdrawals"]
+        }
+      }
+    },
+    {
+      "name": "Get Author (Not Found)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/authors/99",
+          "host": ["{{base_url}}"],
+          "path": ["authors", "99"]
+        }
+      }
+    }
+  ]
+}

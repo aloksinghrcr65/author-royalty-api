@@ -1,0 +1,37 @@
+{
+  "name": "author-royalty-api",
+  "version": "1.0.0",
+  "description": "REST API for managing authors, books, royalties, sales, and withdrawals using Node.js and Express",
+  "keywords": [
+    "nodejs",
+    "express",
+    "rest-api",
+    "mvc",
+    "royalty",
+    "authors"
+  ],
+  "homepage": "https://github.com/aloksinghrcr65/author-royalty-api#readme",
+  "bugs": {
+    "url": "https://github.com/aloksinghrcr65/author-royalty-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aloksinghrcr65/author-royalty-api.git"
+  },
+  "license": "MIT",
+  "author": "Alok Singh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
