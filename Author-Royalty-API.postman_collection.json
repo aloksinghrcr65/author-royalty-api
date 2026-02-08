@@ -8,7 +8,7 @@
   "variable": [
     {
       "key": "base_url",
-      "value": "https://your-app-name.onrender.com",
+      "value": "https://author-royalty-api-74l0.onrender.com",
       "type": "string"
     }
   ],
